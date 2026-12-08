@@ -90,10 +90,12 @@ jobs:
     steps:
       - name: Generate GitHub App token
         id: app_token
-        uses: tibdex/github-app-token@v2
+        uses: actions/create-github-app-token@v2
         with:
-          app_id: ${{ secrets.TBT_APP_ID }}
-          private_key: ${{ secrets.TBT_PRIVATE_KEY }}
+          app-id: ${{ secrets.TBT_APP_ID }}
+          private-key: ${{ secrets.TBT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
 
       - uses: actions/checkout@v4
         with:
