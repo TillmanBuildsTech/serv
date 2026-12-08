@@ -86,21 +86,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
       id-token: write
     steps:
-      - name: Generate GitHub App token
-        id: app_token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ secrets.TBT_APP_ID }}
-          private-key: ${{ secrets.TBT_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.event.repository.name }}
-
       - uses: actions/checkout@v4
         with:
           ref: main
-          token: ${{ steps.app_token.outputs.token }}
 
       - uses: actions/download-artifact@v4
         with:
@@ -119,20 +110,28 @@ jobs:
           VERSION: ${{ needs.check.outputs.version }}
         run: python3 scripts/update_packaging_version.py "$VERSION" out
 
-      - name: Commit packaging manifest updates
+      # main is protected by a ruleset that requires a pull request, so the
+      # manifest bump goes up as a PR for a maintainer to merge.
+      - name: Open PR for packaging manifest updates
         env:
           VERSION: ${{ needs.check.outputs.version }}
-          APP_ID: ${{ secrets.TBT_APP_ID }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "tbt-devops[bot]"
-          git config user.email "${APP_ID}+tbt-devops[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add packaging/
           if git diff --cached --quiet; then
             echo "No packaging changes to commit"
-          else
-            git commit -m "chore: bump packaging manifests to v${VERSION}"
-            git push origin HEAD:main
+            exit 0
           fi
+          branch="chore/packaging-v${VERSION}"
+          git checkout -b "$branch"
+          git commit -m "chore: bump packaging manifests to v${VERSION}"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "chore: bump packaging manifests to v${VERSION}" \
+            --body "Automated packaging manifest bump from the v${VERSION} release. Merge after the release tag is published." || \
+            echo "::warning::Could not open packaging PR; push $branch manually."
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
@@ -141,7 +140,6 @@ jobs:
           name: v${{ needs.check.outputs.version }}
           files: out/*
           generate_release_notes: true
-          token: ${{ steps.app_token.outputs.token }}
 
       - uses: actions/setup-node@v4
         with:
