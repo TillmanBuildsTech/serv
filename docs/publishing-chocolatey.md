@@ -28,7 +28,7 @@ choco pack
 
 This produces `serv.0.1.9.nupkg`. The package version and the two pinned
 SHA256 checksums are bumped automatically by
-[`scripts/update_packaging_version.py`](../scripts/update_packaging_version.py)
+[`scripts/update_packaging_version.py`](https://github.com/TillmanBuildsTech/serv/blob/main/scripts/update_packaging_version.py)
 during each release, so you normally just rebuild after a release.
 
 > On non-Windows hosts the `.nupkg` is just a zip with `serv.nuspec` at the

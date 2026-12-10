@@ -14,10 +14,10 @@ choco install serv
 ```
 
 The package lives at
-[`packaging/chocolatey/`](../packaging/chocolatey/) — it downloads the
+[`packaging/chocolatey/`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/chocolatey/) — it downloads the
 official `serv.exe` for your architecture from the GitHub release and
 verifies its SHA256 checksum before installing a portable shim on your
-PATH. Publish steps are in [docs/publishing-chocolatey.md](publishing-chocolatey.md).
+PATH. Publish steps are in docs/publishing-chocolatey.md.
 
 ### Scoop
 
@@ -29,7 +29,7 @@ scoop install serv
 ```
 
 The manifest itself is at
-[`packaging/scoop/serv.json`](../packaging/scoop/serv.json) — point Scoop's
+[`packaging/scoop/serv.json`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/scoop/serv.json) — point Scoop's
 `checkver`/`autoupdate` at your release download URLs once releases are
 published, or install directly from the manifest file:
 
@@ -39,7 +39,7 @@ scoop install packaging/scoop/serv.json
 
 ### winget
 
-The manifest files live under [`packaging/winget/`](../packaging/winget/).
+The manifest files live under [`packaging/winget/`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/winget/).
 Once submitted to the winget community repository (or hosted privately),
 install with:
 
@@ -49,7 +49,7 @@ winget install TillmanBuildsTech.serv
 
 ### Binary download / build from source
 
-See [Building from source](#building-from-source) below, or download a
+See "Building from source" below, or download a
 release archive from this repository's releases page once one is published.
 
 ## macOS
@@ -57,7 +57,7 @@ release archive from this repository's releases page once one is published.
 ### Homebrew
 
 The formula is at
-[`packaging/homebrew/serv.rb`](../packaging/homebrew/serv.rb). Once
+[`packaging/homebrew/serv.rb`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/homebrew/serv.rb). Once
 published to a tap, install with:
 
 ```sh
@@ -80,7 +80,7 @@ your `PATH` (e.g. `/usr/local/bin`).
 ## npm (any platform, if you have Node.js)
 
 The package at
-[`packaging/npm/serv/`](../packaging/npm/serv/) wraps the platform binary
+[`packaging/npm/serv/`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/npm/serv/) wraps the platform binary
 for anyone who already has Node.js on `PATH` and wants to skip a
 platform-specific package manager. Try it without installing:
 
@@ -97,7 +97,7 @@ serv status myapp
 
 On install, a postinstall script downloads the matching release archive
 from GitHub Releases and verifies it against the SHA256 pinned in
-[`checksums.json`](../packaging/npm/serv/checksums.json) — it does not
+[`checksums.json`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/npm/serv/checksums.json) — it does not
 compile anything or run arbitrary remote code. This is a convenience
 on-ramp; for a service manager you'll invoke repeatedly, Scoop/winget/
 Homebrew above give you normal update mechanics that npm global installs
@@ -130,5 +130,5 @@ serv version
 - [Configuration reference](configuration.md) — every YAML field, its type,
   default, and an example.
 - [Hooks](hooks.md) — running commands at lifecycle events.
-- The [README](../README.md) quick start walks through installing your
+- The [README](https://github.com/TillmanBuildsTech/serv/blob/main/README.md) quick start walks through installing your
   first service end to end.
