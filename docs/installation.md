@@ -7,7 +7,7 @@ Windows). Pick whichever method fits your platform.
 
 ### Chocolatey
 
-Once published to the community repository, install with:
+Install with:
 
 ```powershell
 choco install serv
@@ -39,13 +39,9 @@ scoop install packaging/scoop/serv.json
 
 ### winget
 
-The manifest files live under [`packaging/winget/`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/winget/).
-Once submitted to the winget community repository (or hosted privately),
-install with:
-
-```powershell
-winget install TillmanBuildsTech.serv
-```
+Not yet available. The manifest files live under [`packaging/winget/`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/winget/)
+and will be submitted to the winget community repository; use Chocolatey
+or npm in the meantime.
 
 ### Binary download / build from source
 
@@ -56,20 +52,9 @@ release archive from this repository's releases page once one is published.
 
 ### Homebrew
 
-The formula is at
-[`packaging/homebrew/serv.rb`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/homebrew/serv.rb). Once
-published to a tap, install with:
-
-```sh
-brew tap tillmanbuildstech/tap
-brew install serv
-```
-
-Or install directly from the formula file:
-
-```sh
-brew install --formula packaging/homebrew/serv.rb
-```
+Not yet available. The formula is at
+[`packaging/homebrew/serv.rb`](https://github.com/TillmanBuildsTech/serv/blob/main/packaging/homebrew/serv.rb) and
+will be published to a tap. Until then, use npm or build from source.
 
 ## Linux
 

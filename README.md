@@ -7,8 +7,6 @@
 
 Install any long-running executable as a native Windows service (via the SCM), or a systemd/launchd unit on Linux/macOS — all from one YAML config that behaves identically on every platform. serv is actively maintained and adds modern supervision NSSM never had: graceful shutdown escalation, automatic restart with backoff, stdout/stderr capture with rotation, lifecycle hooks, and process-tree killing.
 
-> ⭐ **serv saves you time? Give it a star.** Maintenance, bug fixes, and new features land on a regular cadence — stars tell us the effort is worth it.
->
 > 🔄 **Actively maintained.** Unlike NSSM (dormant since 2017), serv ships regular releases. See the [CHANGELOG](CHANGELOG.md).
 
 <!--
@@ -65,8 +63,7 @@ serv is the only one that runs the same config on Windows, Linux, and macOS — 
 
 | Platform | Command |
 |---|---|
-| Windows | `winget install TillmanBuildsTech.serv` · `choco install serv` |
-| macOS | `brew install serv` |
+| Windows | `choco install serv` |
 | Any (Node.js) | `npm install -g @tillmanbuildstech/serv` |
 
 ### Run
