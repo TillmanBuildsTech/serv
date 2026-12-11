@@ -1,0 +1,533 @@
+/* serv docs theme. Replaces docsify's stock "vue" theme.
+   Colours are CSS variables; dark mode is set on <html data-theme="dark">
+   (see the inline script in index.html). */
+
+:root {
+  --bg: #ffffff;
+  --bg-side: #f6f7f9;
+  --bg-code: #f2f4f7;
+  --bg-hover: #e9edf2;
+  --bg-tip: #eef4ff;
+  --text: #1c2430;
+  --text-strong: #0b1220;
+  --muted: #5b6776;
+  --border: #e2e6ec;
+  --accent: #1f6feb;
+  --accent-soft: rgba(31, 111, 235, 0.12);
+  --inline-code: #b53d1f;
+  --scrim: rgba(15, 20, 25, 0.45);
+  --topbar-h: 56px;
+  --side-w: 270px;
+  --radius: 8px;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #0e1319;
+  --bg-side: #121921;
+  --bg-code: #18212b;
+  --bg-hover: #1d2834;
+  --bg-tip: #14233a;
+  --text: #d9e0e8;
+  --text-strong: #f3f6f9;
+  --muted: #94a0ae;
+  --border: #243040;
+  --accent: #7ab4ff;
+  --accent-soft: rgba(122, 180, 255, 0.16);
+  --inline-code: #ffab8a;
+  --scrim: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --bg: #0e1319;
+    --bg-side: #121921;
+    --bg-code: #18212b;
+    --bg-hover: #1d2834;
+    --bg-tip: #14233a;
+    --text: #d9e0e8;
+    --text-strong: #f3f6f9;
+    --muted: #94a0ae;
+    --border: #243040;
+    --accent: #7ab4ff;
+    --accent-soft: rgba(122, 180, 255, 0.16);
+    --inline-code: #ffab8a;
+    --scrim: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { overflow-x: hidden; }
+
+/* Until docsify has rendered, show nothing but the page background. */
+body:not(.ready) #app { display: none; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--topbar-h);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-strong);
+  font-weight: 650;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.topbar .brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.topbar .spacer { flex: 1; }
+
+.topbar .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.topbar .icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-strong);
+}
+
+.topbar .icon-btn:focus-visible,
+.sidebar a:focus-visible,
+.markdown-section a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.topbar .icon-btn svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sun shows in dark mode (click for light); moon shows in light mode. */
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  html:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
+
+/* The menu button only exists for small screens. */
+.menu-btn { display: none !important; }
+
+/* Hide docsify's own bottom-left sidebar toggle; the top bar replaces it. */
+.sidebar-toggle { display: none !important; }
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  position: fixed;
+  top: var(--topbar-h);
+  bottom: 0;
+  left: 0;
+  width: var(--side-w);
+  padding: 24px 0 40px;
+  overflow-y: auto;
+  background: var(--bg-side);
+  border-right: 1px solid var(--border);
+  z-index: 30;
+  transition: transform 0.22s ease;
+}
+
+.sidebar > h1 { display: none; }
+
+.sidebar .sidebar-nav { padding: 0 14px 24px; }
+
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar ul ul { padding-left: 14px; }
+.sidebar li { margin: 2px 0; }
+
+/* Section headings: the top-level "* **Guides**" items. */
+.sidebar .sidebar-nav > ul > li > p,
+.sidebar .sidebar-nav > ul > li > strong {
+  display: block;
+  margin: 18px 10px 6px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sidebar .sidebar-nav > ul > li:first-child > p,
+.sidebar .sidebar-nav > ul > li:first-child > strong { margin-top: 4px; }
+
+.sidebar ul li a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.sidebar ul li a:hover {
+  background: var(--bg-hover);
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+.sidebar ul li.active > a {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Search box (docsify search plugin). */
+.sidebar .search {
+  margin: 0 14px 4px;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.sidebar .search input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.sidebar .search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.sidebar .search input::placeholder { color: var(--muted); }
+
+.sidebar .search .results-panel {
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar .search .matching-post {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.sidebar .search .matching-post:hover { background: var(--bg-hover); }
+.sidebar .search .matching-post h2 { color: var(--text-strong); font-size: 0.95rem; margin: 0 0 4px; }
+.sidebar .search .matching-post p,
+.sidebar .search .search-keyword { color: var(--muted); }
+.sidebar .search .search-keyword { color: var(--accent); font-style: normal; font-weight: 600; }
+
+/* ---------- Content ---------- */
+
+.content {
+  position: relative;
+  margin-left: var(--side-w);
+  padding-top: calc(var(--topbar-h) + 8px);
+  min-height: 100vh;
+}
+
+.markdown-section {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 28px 40px 80px;
+}
+
+.markdown-section > :first-child { margin-top: 0 !important; }
+
+/* Docsify wraps each heading in an anchor; keep headings in heading colour. */
+.markdown-section h1 a,
+.markdown-section h2 a,
+.markdown-section h3 a,
+.markdown-section h4 a {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.markdown-section h1,
+.markdown-section h2,
+.markdown-section h3,
+.markdown-section h4 {
+  color: var(--text-strong);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.markdown-section h1 { font-size: 2.1rem; margin: 0 0 1rem; }
+.markdown-section h2 {
+  font-size: 1.55rem;
+  margin: 2.6rem 0 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.markdown-section h3 { font-size: 1.2rem; margin: 2rem 0 0.6rem; }
+.markdown-section h4 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; }
+
+.markdown-section p,
+.markdown-section ul,
+.markdown-section ol { margin: 1em 0; }
+
+.markdown-section ul,
+.markdown-section ol { padding-left: 1.5rem; }
+.markdown-section li { margin: 0.25em 0; }
+.markdown-section li > p { margin: 0.4em 0; }
+
+.markdown-section strong { color: var(--text-strong); font-weight: 650; }
+
+.markdown-section a { font-weight: 500; }
+
+.markdown-section hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.4em 0;
+}
+
+.markdown-section blockquote {
+  margin: 1.6em 0;
+  padding: 0.6em 1.1em;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-side);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--muted);
+}
+
+.markdown-section blockquote p { margin: 0.4em 0; }
+
+/* Inline code */
+.markdown-section code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  background: var(--bg-code);
+  color: var(--inline-code);
+  white-space: pre-wrap;
+}
+
+/* Code blocks */
+.markdown-section pre {
+  position: relative;
+  margin: 1.4em 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-code);
+}
+
+.markdown-section pre > code {
+  display: block;
+  padding: 16px 18px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  white-space: pre;
+  border-radius: 0;
+}
+
+.markdown-section pre[data-lang]::after {
+  content: attr(data-lang);
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* docsify-copy-code button */
+.docsify-copy-code-button {
+  top: 8px !important;
+  right: 8px !important;
+  padding: 4px 9px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  background: var(--bg) !important;
+  color: var(--muted) !important;
+  font-size: 0.75rem !important;
+  opacity: 0.85;
+}
+
+.docsify-copy-code-button:hover { color: var(--text-strong) !important; opacity: 1; }
+
+/* Tables */
+.markdown-section table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.4em 0;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.93rem;
+}
+
+.markdown-section th,
+.markdown-section td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-section th {
+  background: var(--bg-side);
+  color: var(--text-strong);
+  font-weight: 650;
+}
+
+.markdown-section tr:last-child td { border-bottom: 0; }
+
+/* Images */
+.markdown-section img {
+  max-width: 100%;
+  border-radius: var(--radius);
+}
+
+/* Task lists */
+.markdown-section ul.task-list { list-style: none; padding-left: 0; }
+
+/* Syntax highlighting (Prism tokens), tuned for both themes. */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--muted); }
+.token.punctuation { color: var(--muted); }
+.token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol { color: #b5651d; }
+html[data-theme="dark"] .token.property,
+html[data-theme="dark"] .token.tag,
+html[data-theme="dark"] .token.boolean,
+html[data-theme="dark"] .token.number,
+html[data-theme="dark"] .token.constant,
+html[data-theme="dark"] .token.symbol { color: #f0a46f; }
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin, .token.inserted { color: #2f7d4e; }
+html[data-theme="dark"] .token.selector,
+html[data-theme="dark"] .token.attr-name,
+html[data-theme="dark"] .token.string,
+html[data-theme="dark"] .token.char,
+html[data-theme="dark"] .token.builtin,
+html[data-theme="dark"] .token.inserted { color: #8fd5a6; }
+.token.operator, .token.entity, .token.url, .token.variable { color: #7a4fc2; }
+html[data-theme="dark"] .token.operator,
+html[data-theme="dark"] .token.entity,
+html[data-theme="dark"] .token.url,
+html[data-theme="dark"] .token.variable { color: #c3a6ff; }
+.token.atrule, .token.attr-value, .token.keyword { color: var(--accent); }
+.token.function, .token.class-name { color: #9a3d8c; }
+html[data-theme="dark"] .token.function,
+html[data-theme="dark"] .token.class-name { color: #f3a6e6; }
+.token.regex, .token.important { color: #c2410c; }
+html[data-theme="dark"] .token.regex,
+html[data-theme="dark"] .token.important { color: #ffb36b; }
+.token.deleted { color: #c2410c; }
+
+/* Search results and the "no results" text in the main panel. */
+.markdown-section .search-empty { color: var(--muted); }
+
+/* Scrollbars follow the theme. */
+html[data-theme="dark"] { scrollbar-color: #2c3847 transparent; }
+
+/* ---------- Narrow screens: sidebar becomes a slide-over drawer ---------- */
+
+@media (max-width: 860px) {
+  .menu-btn { display: inline-flex !important; }
+
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: none;
+    width: min(86vw, 300px);
+  }
+
+  body.nav-open .sidebar {
+    transform: translateX(0);
+    box-shadow: 0 0 32px rgba(0, 0, 0, 0.25);
+  }
+
+  body.nav-open::after {
+    content: "";
+    position: fixed;
+    inset: var(--topbar-h) 0 0 0;
+    background: var(--scrim);
+    z-index: 20;
+  }
+
+  .content { margin-left: 0; }
+
+  .markdown-section {
+    padding: 22px 20px 64px;
+  }
+
+  .markdown-section h1 { font-size: 1.8rem; }
+  .markdown-section h2 { font-size: 1.35rem; }
+}
+
+@media (max-width: 480px) {
+  .topbar .brand span { display: none; }
+}
+
+@media print {
+  .topbar, .sidebar { display: none; }
+  .content { margin-left: 0; padding-top: 0; }
+}
