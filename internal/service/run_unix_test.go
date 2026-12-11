@@ -74,7 +74,14 @@ func TestNotifyReadyNoopWithoutSocket(t *testing.T) {
 }
 
 func TestNotifyReadySendsReadyMessage(t *testing.T) {
-	socketPath := filepath.Join(t.TempDir(), "notify.sock")
+	// Unix socket paths are limited to ~104 bytes on macOS, and t.TempDir()
+	// paths built from the test name overflow that, so use a short directory.
+	dir, err := os.MkdirTemp("", "sn")
+	if err != nil {
+		t.Fatalf("MkdirTemp: %v", err)
+	}
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	socketPath := filepath.Join(dir, "n.sock")
 
 	conn, err := net.ListenUnixgram("unixgram", &net.UnixAddr{Name: socketPath, Net: "unixgram"})
 	if err != nil {

@@ -42,7 +42,7 @@ func StartProcess(cfg *api.ServiceConfig, opts ...StartOption) (*ManagedProcess,
 
 	cmd := exec.Command(name, args...)
 	cmd.Dir = cfg.WorkingDirectory
-	cmd.Env = mergeEnv(cfg.Environment)
+	cmd.Env = mergeEnv(cfg.WorkingDirectory, cfg.Environment)
 	setSysProcAttr(cmd)
 
 	for _, opt := range opts {
@@ -109,9 +109,14 @@ func resolveCommand(executable string, args []string) (string, []string) {
 }
 
 // mergeEnv combines the current process environment with service-specific
-// overrides. Later entries win on duplicate keys.
-func mergeEnv(extra map[string]string) []string {
+// overrides. When workDir is set, PWD is pointed at it: the inherited PWD
+// describes serv's own directory, which the child would otherwise report.
+// Later entries win on duplicate keys.
+func mergeEnv(workDir string, extra map[string]string) []string {
 	env := os.Environ()
+	if workDir != "" {
+		env = append(env, "PWD="+workDir)
+	}
 	for k, v := range extra {
 		env = append(env, fmt.Sprintf("%s=%s", k, v))
 	}
