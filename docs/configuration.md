@@ -89,21 +89,21 @@ default above.
 | `arguments` | []string | `[]` | Arguments passed to the executable. |
 | `working_directory` | string | executable's directory | Working directory for the child process. |
 | `start_type` | string | `auto` | One of `auto`, `manual`, `delayed`. `delayed` is Windows-only (delayed auto-start); on Linux/macOS it is treated the same as `auto`. |
-| `stop_method` | [StopConfig](#stopconfig) | see below | How the child is asked to shut down before being force-killed. |
-| `restart` | [RestartConfig](#restartconfig) | see below | Backoff policy for restarting the child process after it exits. |
-| `exit_actions` | map[int]string | `{}` | Maps a child exit code to an [exit action](#exit-actions). Codes not listed use the default action. |
+| `stop_method` | StopConfig | see below | How the child is asked to shut down before being force-killed. |
+| `restart` | RestartConfig | see below | Backoff policy for restarting the child process after it exits. |
+| `exit_actions` | map[int]string | `{}` | Maps a child exit code to an exit action. Codes not listed use the default action. |
 | `stdout` | string | `""` (discarded) | File path the child's stdout is captured to. |
 | `stderr` | string | `""` (discarded) | File path the child's stderr is captured to. If equal to `stdout`, both streams safely interleave into one file. |
 | `stdin` | string | `""` (inherited/none) | File path opened and connected to the child's stdin. |
-| `log_rotation` | [LogRotationConfig](#logrotationconfig) | see below | Rotation policy for `stdout`/`stderr` log files. |
-| `account` | [AccountConfig](#accountconfig) | `local_system` | Which account the service runs as (Windows only; ignored on Linux/macOS, where the systemd/launchd unit's own user settings apply). |
+| `log_rotation` | LogRotationConfig | see below | Rotation policy for `stdout`/`stderr` log files. |
+| `account` | AccountConfig | `local_system` | Which account the service runs as. On Windows this selects the service account (default `local_system`). On Linux, `type: user` runs the service as `username` (written to the unit as `User=`). On macOS, `type: user` installs a per-user LaunchAgent instead of a system LaunchDaemon. |
 | `environment` | map[string]string | `{}` | Extra environment variables set on the child process, in addition to the inherited environment. |
 | `kill_process_tree` | bool | `true` | Whether stop/restart kills the child's entire descendant process tree, not just the immediate child. |
 | `priority` | string | `normal` | Process priority class. Reserved for future use. |
 | `affinity` | string | `""` | CPU affinity mask. Reserved for future use. |
 | `hooks` | map[string]string | `{}` | Lifecycle event → shell command. See [hooks.md](hooks.md). |
 | `dependencies` | []string | `[]` | Names of other services that must be running first. Reserved for future use. |
-| `recovery` | [RecoveryConfig](#recoveryconfig) | disabled | Windows SCM native failure-recovery actions for the `serv` process itself (distinct from `restart`, which governs the supervised child). Windows only. |
+| `recovery` | RecoveryConfig | disabled | Windows SCM native failure-recovery actions for the `serv` process itself (distinct from `restart`, which governs the supervised child). Windows only. |
 
 ## StopConfig
 
@@ -133,7 +133,7 @@ stop_method:
 ## RestartConfig
 
 Governs restarting the supervised child process (not the `serv` process
-itself — see [RecoveryConfig](#recoveryconfig) for that, on Windows).
+itself — see RecoveryConfig for that, on Windows).
 
 ```yaml
 restart:
@@ -170,7 +170,7 @@ exit_actions:
 | `restart` | Restart the child with backoff (the default). |
 | `ignore` | Leave the child stopped; the service itself stays reported as running/active, but nothing is supervised until a manual restart or a stop/start cycle. |
 | `exit` | Stop supervising and report a clean stop (Windows: `SERVICE_STOPPED`; Linux/macOS: `serv run` exits 0, so systemd's `Restart=on-failure` won't restart it). |
-| `crash` | Report failure. On Windows this triggers the SCM's [recovery](#recoveryconfig) actions if configured. On Linux/macOS, `serv run` exits non-zero so systemd's `Restart=on-failure` restarts the whole `serv` process. |
+| `crash` | Report failure. On Windows this triggers the SCM's recovery actions if configured. On Linux/macOS, `serv run` exits non-zero so systemd's `Restart=on-failure` restarts the whole `serv` process. |
 
 ## LogRotationConfig
 
@@ -200,7 +200,8 @@ silently overwritten.
 
 ## AccountConfig
 
-Windows only.
+On Windows, this sets the account the service runs as. On Linux and macOS, only
+`type: user` has an effect. See [Platform notes](platforms.md).
 
 ```yaml
 account:
