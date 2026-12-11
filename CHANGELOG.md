@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.4.0]
+
+### Added
+
+- **Config schema version** — service configs accept a top-level `version`
+  field (current: `1`). A missing version is treated as the current version;
+  a version newer than this build supports is rejected with an upgrade hint.
+
+### Changed
+
+- **Strict config parsing** — unknown keys in a config file (e.g. a typo such
+  as `start_typ`) are now errors that name the key, instead of being silently
+  ignored. Hand-written configs with stray keys will fail to load until fixed.
+
+### Fixed
+
+- **Child working directory** — supervised processes now get `PWD` set to their
+  configured `working_directory`, instead of inheriting serv's own `PWD`.
+
 ## [0.3.1]
 
 ### Fixed
