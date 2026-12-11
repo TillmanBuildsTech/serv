@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
 PackageIdentifier: TillmanBuildsTech.serv
-PackageVersion: 0.3.1
+PackageVersion: 0.4.0
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
@@ -8,10 +8,10 @@ NestedInstallerFiles:
     PortableCommandAlias: serv
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/TillmanBuildsTech/serv/releases/download/v0.3.1/serv-windows-amd64.zip
-    InstallerSha256: bcbf896ac6b1f0b9b12cff0ef6ea77da13479dc0af27d7376289c04846f859da
+    InstallerUrl: https://github.com/TillmanBuildsTech/serv/releases/download/v0.4.0/serv-windows-amd64.zip
+    InstallerSha256: 872af238d94c44c7bcddc1b1c36c5d3e31cde2627895de3a9d64639ef92e75b2
   - Architecture: arm64
-    InstallerUrl: https://github.com/TillmanBuildsTech/serv/releases/download/v0.3.1/serv-windows-arm64.zip
-    InstallerSha256: e84bd634c58aed664c2af64e58047244303c56dd5f212d443cdb39b4ed25ed26
+    InstallerUrl: https://github.com/TillmanBuildsTech/serv/releases/download/v0.4.0/serv-windows-arm64.zip
+    InstallerSha256: 394d45d30522c5daeccce265df32de91beddafa29080f7997b54bdc90e41ed15
 ManifestType: installer
 ManifestVersion: 1.6.0

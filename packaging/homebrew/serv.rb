@@ -5,27 +5,27 @@ class Serv < Formula
   desc "Cross-platform Windows service / systemd / launchd process supervisor"
   homepage "https://github.com/TillmanBuildsTech/serv"
   license "MIT"
-  version "0.3.1"
+  version "0.4.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/TillmanBuildsTech/serv/releases/download/v0.3.1/serv-darwin-arm64.tar.gz"
-      sha256 "333855c1c9ce55ebfc5474c6616c4882d9ba3ca402fae73ba421ee2af379211f"
+      url "https://github.com/TillmanBuildsTech/serv/releases/download/v0.4.0/serv-darwin-arm64.tar.gz"
+      sha256 "6ec9b05a32ab4c789ff326c42ed41aa4bf50b680aeff6fb499e5f37574320a8c"
     end
     on_intel do
-      url "https://github.com/TillmanBuildsTech/serv/releases/download/v0.3.1/serv-darwin-amd64.tar.gz"
-      sha256 "7f7697d357677b6fc2421ebb075f7b212c1c25feaf2367dd95c0e522a6c47db3"
+      url "https://github.com/TillmanBuildsTech/serv/releases/download/v0.4.0/serv-darwin-amd64.tar.gz"
+      sha256 "6530f3daf2743664e6313e2edada8052072aad189ab5b12115314ae940c1f1f6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/TillmanBuildsTech/serv/releases/download/v0.3.1/serv-linux-arm64.tar.gz"
-      sha256 "b3097fc5870e4f0c04bad4ea994314fe38b606e9a6029e0dda255f086bda2764"
+      url "https://github.com/TillmanBuildsTech/serv/releases/download/v0.4.0/serv-linux-arm64.tar.gz"
+      sha256 "6e80785d7ce49204ff3c8c916d923db7f269bfcc9704a586682ad88f5e37165d"
     end
     on_intel do
-      url "https://github.com/TillmanBuildsTech/serv/releases/download/v0.3.1/serv-linux-amd64.tar.gz"
-      sha256 "34078f93571d7e55dc412afaa510a8d6abdfc524b82d65caef7abb24eb93826b"
+      url "https://github.com/TillmanBuildsTech/serv/releases/download/v0.4.0/serv-linux-amd64.tar.gz"
+      sha256 "801ee1ae28342b3ca4946b2ca76886192a3c412a913edf6f559e56deeb7d1495"
     end
   end
 

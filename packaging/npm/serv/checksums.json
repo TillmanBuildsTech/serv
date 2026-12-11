@@ -1,9 +1,9 @@
 {
-    "version": "0.3.1",
-    "serv-darwin-amd64.tar.gz": "7f7697d357677b6fc2421ebb075f7b212c1c25feaf2367dd95c0e522a6c47db3",
-    "serv-darwin-arm64.tar.gz": "333855c1c9ce55ebfc5474c6616c4882d9ba3ca402fae73ba421ee2af379211f",
-    "serv-linux-amd64.tar.gz": "34078f93571d7e55dc412afaa510a8d6abdfc524b82d65caef7abb24eb93826b",
-    "serv-linux-arm64.tar.gz": "b3097fc5870e4f0c04bad4ea994314fe38b606e9a6029e0dda255f086bda2764",
-    "serv-windows-amd64.zip": "bcbf896ac6b1f0b9b12cff0ef6ea77da13479dc0af27d7376289c04846f859da",
-    "serv-windows-arm64.zip": "e84bd634c58aed664c2af64e58047244303c56dd5f212d443cdb39b4ed25ed26"
+    "version": "0.4.0",
+    "serv-darwin-amd64.tar.gz": "6530f3daf2743664e6313e2edada8052072aad189ab5b12115314ae940c1f1f6",
+    "serv-darwin-arm64.tar.gz": "6ec9b05a32ab4c789ff326c42ed41aa4bf50b680aeff6fb499e5f37574320a8c",
+    "serv-linux-amd64.tar.gz": "801ee1ae28342b3ca4946b2ca76886192a3c412a913edf6f559e56deeb7d1495",
+    "serv-linux-arm64.tar.gz": "6e80785d7ce49204ff3c8c916d923db7f269bfcc9704a586682ad88f5e37165d",
+    "serv-windows-amd64.zip": "872af238d94c44c7bcddc1b1c36c5d3e31cde2627895de3a9d64639ef92e75b2",
+    "serv-windows-arm64.zip": "394d45d30522c5daeccce265df32de91beddafa29080f7997b54bdc90e41ed15"
 }

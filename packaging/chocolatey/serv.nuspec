@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>serv</id>
-    <version>0.3.1</version>
+    <version>0.4.0</version>
     <title>serv</title>
     <authors>TillmanBuildsTech</authors>
     <owners>TillmanBuildsTech</owners>
