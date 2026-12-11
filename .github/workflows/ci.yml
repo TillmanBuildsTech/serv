@@ -21,18 +21,36 @@ jobs:
       - name: Determine if version guard applies
         id: scope
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
         run: |
-          if [ "${{ github.event_name }}" != "pull_request" ]; then
-            echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          if [ "$BASE_REF" != "main" ]; then
-            echo "PR targets $BASE_REF (not main) - version guard not required"
-            echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          changed=$(git diff --name-only "$BASE_SHA"..."$HEAD_SHA")
+          # Work out the commit range this run is about to ship to main.
+          # PRs compare base..head; pushes (e.g. a merge landing on main)
+          # compare the previous tip to the new one. Previously pushes
+          # always ran the guard, so docs-only merges failed CI.
+          case "$EVENT_NAME" in
+            pull_request)
+              if [ "$BASE_REF" != "main" ]; then
+                echo "PR targets $BASE_REF (not main) - version guard not required"
+                echo "skip=true" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+              base="$BASE_SHA"; head="$HEAD_SHA" ;;
+            push)
+              # A new branch or a force push has no usable "before" commit;
+              # run the guard in that case rather than guessing the range.
+              if [[ "$PUSH_BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+                echo "no usable previous tip - running version guard"
+                echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+              base="$PUSH_BEFORE"; head="$PUSH_SHA" ;;
+            *)
+              echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
+          changed=$(git diff --name-only "$base"..."$head")
           echo "changed files:"; echo "$changed"
           other=$(echo "$changed" | grep -Ev '^(packaging/chocolatey/|docs/|\.github/workflows/publish-chocolatey\.yml$|\.github/workflows/ci\.yml$)' || true)
           if [ -z "$other" ]; then
