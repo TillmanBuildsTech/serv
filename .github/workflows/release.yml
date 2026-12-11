@@ -5,7 +5,13 @@ on:
     types: [closed]
     branches: [main]
   workflow_dispatch:
-  
+    inputs:
+      publish_only:
+        description: 'Skip tag/build/GitHub release and only publish npm and Chocolatey for the version already in main (use to finish a release whose npm/Chocolatey steps failed)'
+        required: false
+        default: false
+        type: boolean
+
 permissions:
   contents: write
 
@@ -102,6 +108,10 @@ jobs:
         env:
           VERSION: ${{ needs.check.outputs.version }}
         run: |
+          if git ls-remote --tags origin | grep -q "refs/tags/v${VERSION}$"; then
+            echo "::notice::v${VERSION} tag already exists; not re-tagging"
+            exit 0
+          fi
           git tag "v${VERSION}"
           git push origin "v${VERSION}"
 
@@ -141,6 +151,25 @@ jobs:
           files: out/*
           generate_release_notes: true
 
+  # Runs after a normal release, or on a publish_only dispatch. Both paths read
+  # packaging/ from main, which already carries this version's manifests.
+  npm:
+    needs: [check, release]
+    if: >-
+      always() && !cancelled() &&
+      ((needs.release.result == 'success' && needs.check.outputs.should_release == 'true') ||
+       inputs.publish_only == true)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -148,14 +177,31 @@ jobs:
       - name: Update npm to a version supporting trusted publishing
         run: npm install -g npm@latest
 
+      - name: Skip if this version is already on npm
+        id: published
+        working-directory: packaging/npm/serv
+        run: |
+          if npm view "@tillmanbuildstech/serv@${VERSION}" version >/dev/null 2>&1; then
+            echo "::notice::@tillmanbuildstech/serv@${VERSION} is already published"
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Create npmjs.org release
+        if: steps.published.outputs.done != 'true'
         run: npm publish --access public
         working-directory: packaging/npm/serv
 
   chocolatey:
     needs: [check, release]
-    if: needs.check.outputs.should_release == 'true'
+    if: >-
+      always() && !cancelled() &&
+      ((needs.release.result == 'success' && needs.check.outputs.should_release == 'true') ||
+       inputs.publish_only == true)
     runs-on: windows-latest
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -167,7 +213,21 @@ jobs:
         working-directory: packaging/chocolatey
         run: choco pack
 
+      - name: Skip if this version is already on the Chocolatey feed
+        id: published
+        shell: pwsh
+        run: |
+          $url = "https://community.chocolatey.org/api/v2/Packages(Id='serv',Version='$env:VERSION')"
+          try {
+            Invoke-WebRequest -UseBasicParsing -Uri $url | Out-Null
+            Write-Host "::notice::serv $env:VERSION is already on the Chocolatey feed"
+            "done=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          } catch {
+            "done=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+
       - name: Push to Chocolatey community feed
+        if: steps.published.outputs.done != 'true'
         shell: pwsh
         working-directory: packaging/chocolatey
         env:
