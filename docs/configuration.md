@@ -7,6 +7,9 @@ one by hand and pass it with `serv install --config service.yaml`.
 Durations (anywhere a field's type is noted as `duration`) are Go duration
 strings, e.g. `"1500ms"`, `"5s"`, `"2m"`, `"1h"`.
 
+Config files are strict: an unknown key (for example a typo such as
+`start_typ`) is an error that names the key, rather than being ignored.
+
 ## Command-line flags
 
 For simple services you don't need a `config.yaml` at all — `serv install`
@@ -82,6 +85,7 @@ default above.
 
 | Field | Type | Default | Description |
 |---|---|---|---|
+| `version` | int | `1` | Config schema version. Omit it or set `1`. A value newer than the installed serv supports is rejected, so upgrade serv first. |
 | `name` | string | *(required)* | Unique service identifier used by the SCM/systemd/launchd. If omitted on the `install` CLI, defaults to the executable's base name. Must start with a letter or digit and contain only letters, digits, `.`, `_` or `-` (max 256 characters). |
 | `display_name` | string | `""` | Human-readable name shown in `services.msc`, `systemctl status`, etc. |
 | `description` | string | `""` | Longer description shown alongside the service. |

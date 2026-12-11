@@ -7,6 +7,10 @@ import (
 )
 
 func ApplyDefaults(cfg *api.ServiceConfig) {
+	if cfg.Version == 0 {
+		cfg.Version = CurrentVersion
+	}
+
 	if cfg.StartType == "" {
 		cfg.StartType = api.StartTypeAuto
 	}

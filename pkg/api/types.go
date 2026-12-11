@@ -1,6 +1,9 @@
 package api
 
 type ServiceConfig struct {
+	// Version is the config schema version. Files without it are treated as
+	// the current version; files declaring a newer version are rejected.
+	Version          int                `yaml:"version"`
 	Name             string             `yaml:"name"`
 	DisplayName      string             `yaml:"display_name"`
 	Description      string             `yaml:"description"`
