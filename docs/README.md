@@ -1,5 +1,7 @@
 # serv documentation
 
+![serv](images/serv-icon-128.png)
+
 **serv runs any long-running program as a background service** — a native
 Windows service, a systemd unit on Linux, or a launchd job on macOS — and
 keeps it running. You describe the service once, in a small YAML file or a
