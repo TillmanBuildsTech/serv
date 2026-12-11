@@ -34,7 +34,7 @@ jobs:
           fi
           changed=$(git diff --name-only "$BASE_SHA"..."$HEAD_SHA")
           echo "changed files:"; echo "$changed"
-          other=$(echo "$changed" | grep -Ev '^(packaging/chocolatey/|docs/|\.github/workflows/publish-chocolatey\.yml$|\.github/workflows/ci\.yml$)' || true)
+          other=$(echo "$changed" | grep -Ev '^(assets/|packaging/chocolatey/|docs/|\.github/workflows/publish-chocolatey\.yml$|\.github/workflows/ci\.yml$)' || true)
           if [ -z "$other" ]; then
             echo "Only packaging/docs/workflow files changed - skipping version guard"
             echo "skip=true" >> "$GITHUB_OUTPUT"
