@@ -52,7 +52,7 @@ jobs:
           esac
           changed=$(git diff --name-only "$base"..."$head")
           echo "changed files:"; echo "$changed"
-          other=$(echo "$changed" | grep -Ev '^(assets/|packaging/chocolatey/|docs/|README\.md$|\.github/workflows/publish-chocolatey\.yml$|\.github/workflows/ci\.yml$)' || true)
+          other=$(echo "$changed" | grep -Ev '^(assets/|packaging/|docs/|README\.md$|\.github/workflows/publish-chocolatey\.yml$|\.github/workflows/ci\.yml$)' || true)
           if [ -z "$other" ]; then
             echo "Only packaging/docs/workflow files changed - skipping version guard"
             echo "skip=true" >> "$GITHUB_OUTPUT"
