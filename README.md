@@ -1,7 +1,7 @@
 # serv
 [![CI](https://github.com/TillmanBuildsTech/serv/actions/workflows/ci.yml/badge.svg)](https://github.com/TillmanBuildsTech/serv/actions/workflows/ci.yml)
 [![Release](https://github.com/TillmanBuildsTech/serv/actions/workflows/release.yml/badge.svg)](https://github.com/TillmanBuildsTech/serv/actions/workflows/release.yml)
-![serv](https://github.com/TillmanBuildsTech/serv/blob/main/.github/assets/header.png)
+![serv](https://raw.githubusercontent.com/TillmanBuildsTech/serv/main/.github/assets/header.png)
 
 **NSSM stopped development in 2017. serv is its modern successor — cross-platform, CLI-first, one YAML config, no GUI.**
 
@@ -26,10 +26,12 @@ when the file exists.
 | Config | One YAML file, portable | GUI / registry / INI | XML | GUI / CLI / PowerShell |
 | CLI-first | ✅ yes | Partial (GUI-centric) | Partial | CLI + GUI |
 | Auto-restart | ✅ with exponential backoff | ✅ basic | ✅ basic | ✅ auto-recovery |
-| Graceful shutdown | ✅ escalating (Ctrl+C → close → terminate / SIGTERM → SIGKILL) | Basic | Basic | Basic |
+| Graceful shutdown | ✅ escalating (Ctrl+C → close → terminate / SIGTERM → SIGKILL) | — | — | — |
 | Log rotation | ✅ size- and age-based, timestamped | ✅ | ✅ | ✅ |
-| Lifecycle hooks | ✅ pre-start / post-start / pre-stop / post-exit | Some | Some | Some |
+| Lifecycle hooks | ✅ pre-start / post-start / pre-stop / post-exit | — | — | — |
 | Maintained | ✅ **actively** | ❌ dormant since 2017 | ✅ | ✅ |
+
+`—` means we haven't verified that feature in the other tool yet.
 
 serv is the only one that runs the same config on Windows, Linux, and macOS — check your service definition into version control and use it everywhere.
 
@@ -64,6 +66,8 @@ serv is the only one that runs the same config on Windows, Linux, and macOS — 
 | Platform | Command |
 |---|---|
 | Windows | `choco install serv` |
+| Linux / macOS / Windows (Go) | `go install github.com/TillmanBuildsTech/serv/cmd/serv@latest` |
+| Linux / macOS / Windows (binary) | Download the archive for your platform from [GitHub Releases](https://github.com/TillmanBuildsTech/serv/releases) |
 | Any (Node.js) | `npm install -g @tillmanbuildstech/serv` |
 
 ### Run
