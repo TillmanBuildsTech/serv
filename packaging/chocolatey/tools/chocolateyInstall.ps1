@@ -7,13 +7,13 @@ $toolsDir = "$(Split-Path -parent $MyInvocation.MyCommand.Definition)"
 $arch = $env:PROCESSOR_ARCHITECTURE
 switch ($arch) {
   'ARM64' {
-    $url      = 'https://github.com/TillmanBuildsTech/serv/releases/download/v0.3.1/serv-windows-arm64.zip'
-    $checksum = 'e84bd634c58aed664c2af64e58047244303c56dd5f212d443cdb39b4ed25ed26'
+    $url      = 'https://github.com/TillmanBuildsTech/serv/releases/download/v0.4.0/serv-windows-arm64.zip'
+    $checksum = '394d45d30522c5daeccce265df32de91beddafa29080f7997b54bdc90e41ed15'
   }
   default {
     # AMD64 (and any 32-bit x86 host, which will run the amd64 binary)
-    $url      = 'https://github.com/TillmanBuildsTech/serv/releases/download/v0.3.1/serv-windows-amd64.zip'
-    $checksum = 'bcbf896ac6b1f0b9b12cff0ef6ea77da13479dc0af27d7376289c04846f859da'
+    $url      = 'https://github.com/TillmanBuildsTech/serv/releases/download/v0.4.0/serv-windows-amd64.zip'
+    $checksum = '872af238d94c44c7bcddc1b1c36c5d3e31cde2627895de3a9d64639ef92e75b2'
   }
 }
 
