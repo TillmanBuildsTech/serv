@@ -9,14 +9,7 @@ Install any long-running executable as a native Windows service (via the SCM), o
 
 > 🔄 **Actively maintained.** Unlike NSSM (dormant since 2017), serv ships regular releases. See the [CHANGELOG](CHANGELOG.md).
 
-<!--
-TODO(demo-gif): Embed the quick-start demo GIF here once it's recorded.
-Expected: .github/assets/demo.gif — `serv install --exe ... --name myapp`,
-`serv start myapp`, `serv status myapp` succeeding on a real system.
-Blocked on human action (kanban task t_5f884a45); replace this comment with
-![demo](https://github.com/TillmanBuildsTech/serv/blob/main/.github/assets/demo.gif)
-when the file exists.
--->
+![serv 0.4.0 terminal demo: install, start, status, list, auto-restart after kill, stop, and remove](https://github.com/TillmanBuildsTech/serv/blob/main/.github/assets/demo.gif)
 
 ## serv vs NSSM vs WinSW vs Servy
 
